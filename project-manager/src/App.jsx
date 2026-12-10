@@ -6,36 +6,53 @@ import SideBar from "./components/SideBar";
 import SelectedProject from "./components/SelectedProject";
 
 export default function App () {
-  const [showProjectMenu, setShowProjectMenu] = useState('none')
+  const [selectedView, setSelectedView] = useState('none')
   const [projects, setProject] = useState([])
+  const [tasks, setTasks] = useState([])
 
   function saveNewList (title, des, date) {
     setProject(old => [...old, {title: title, description: des, date: date, id: Math.random()}])
   }
+  function addTasks (task) {
+    setTasks(old => [...old,{task: task, projectId: selectedView, id: Math.random()}])
+  }
   
-  function showProjectM () {
-  setShowProjectMenu('added')
+  function handleStartAdd () {
+  setSelectedView('added')
   }
 
   function closeProjectM () {
-  setShowProjectMenu('none')
+  setSelectedView('none')
   }
 
   function selectProjectM (id) {
-    setShowProjectMenu(id)
+    setSelectedView(id)
   }
 
-const selectedProject = projects.find((project) => project.id === showProjectMenu);
+  function deleateBtnProject (id) {
+    setSelectedView('none')
+    setProject(project => project.filter((project) => project.id !== id))
+  }
+
+  function deleateBtnTask (id) { 
+    setTasks(task => task.filter((tasks) => tasks.id !== id))
+
+  }
+
+  const projectTasks = tasks.filter((task) => task.projectId === selectedView);
+
+  const selectedProject = projects.find((project) => project.id === selectedView)
+
   return (
     <>
       <section className="leftBar">
-        <SideBar projects={projects} selectProjectM= {selectProjectM} showProjectM = {showProjectM} closeProjectM = {closeProjectM}/>
+        <SideBar projects={projects} selectProjectM= {selectProjectM} showProjectM = {handleStartAdd} closeProjectM = {closeProjectM} selectedView = {selectedView}/>
       </section>
       
       <section id="section1" className="noProjectPlaysment">
-        {showProjectMenu === 'added' ? <NewProject saveNewList={saveNewList} closeProjectM = {closeProjectM}  /> :
-         showProjectMenu === 'none' ? <NoProjectSelected showProjectM= {showProjectM}/>:
-          <SelectedProject projects = {selectedProject}/> }
+        {selectedView === 'added' ? <NewProject saveNewList={saveNewList} closeProjectM = {closeProjectM}  /> :
+         selectedView === 'none' ? <NoProjectSelected showProjectM= {handleStartAdd}/>:
+          <SelectedProject projects = {selectedProject} deleateBtnProject = {deleateBtnProject} projectTasks ={projectTasks} deleateBtnTask={deleateBtnTask} addTasks= {addTasks} /> }
         
       </section>
 
