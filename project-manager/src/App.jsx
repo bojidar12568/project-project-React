@@ -4,6 +4,7 @@ import NewProject from "./components/NewProject";
 import NoProjectSelected from "./components/NoProjectSelected";
 import SideBar from "./components/SideBar";
 import SelectedProject from "./components/SelectedProject";
+import { Values } from "./store/TasksContext";
 
 export default function App () {
   const [selectedView, setSelectedView] = useState('none')
@@ -15,7 +16,7 @@ export default function App () {
   }
 
   function addTasks (task) {
-  setTasks(old => [...old,{task: task , projectId: selectedView, id:Math.random() }])
+  setTasks(old => [...old,{task: task , taskItemID: selectedView, id:Math.random() }])
   }
 
   function handleStartAdd () {
@@ -45,6 +46,12 @@ export default function App () {
   const selectedProject = projects.find((project) => project.id === selectedView)
 
 
+  const usedValues = {
+    projectTasks: projectTasks,
+    deleateBtnTask: deleateBtnTask,
+    addTasks: addTasks
+  }
+
   let showOnScrean;
 
 if (selectedView === 'added') {
@@ -52,7 +59,10 @@ if (selectedView === 'added') {
 } else if (selectedView === 'none') {
    showOnScrean = <NoProjectSelected showProjectM= {handleStartAdd}/>
 } else {
-   showOnScrean = <SelectedProject projects = {selectedProject} deleateBtnProject = {deleateBtnProject} projectTasks ={projectTasks} deleateBtnTask={deleateBtnTask} addTasks= {addTasks} />
+   showOnScrean = (
+   <Values value={usedValues}>
+   <SelectedProject projects = {selectedProject} deleateBtnProject = {deleateBtnProject}   />
+  </Values>)
 }
 
   return (

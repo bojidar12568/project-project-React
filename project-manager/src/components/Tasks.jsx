@@ -1,6 +1,7 @@
-import { useRef } from "react"
+import { useContext, useRef } from "react"
+import { Values } from "../store/TasksContext"
 
-export default function Tasks ({projectTasks, deleateBtnTask, addTasks}) {
+export default function Tasks () {
     const task = useRef()
     
     function addTask () {
@@ -9,6 +10,7 @@ export default function Tasks ({projectTasks, deleateBtnTask, addTasks}) {
         addTasks(task.current.value)
     }
 
+    const {projectTasks, addTasks, deleateBtnTask} = useContext(Values)
     
     
     return (

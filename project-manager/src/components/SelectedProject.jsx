@@ -1,6 +1,6 @@
 import Tasks from "./Tasks";
 
-export default function SelectedProject ({projects, deleateBtnProject, projectTasks, deleateBtnTask, addTasks, }) {
+export default function SelectedProject ({projects, deleateBtnProject }) {
     
 
     return (
@@ -10,7 +10,7 @@ export default function SelectedProject ({projects, deleateBtnProject, projectTa
         <p>{projects.description}</p>
         <p>{projects.date}</p>
 
-        <Tasks  projectTasks = {projectTasks} deleateBtnTask= {deleateBtnTask} addTasks={addTasks} />
+        <Tasks/>
         </div>
     )
 }
