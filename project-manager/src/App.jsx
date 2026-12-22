@@ -13,10 +13,11 @@ export default function App () {
   function saveNewList (title, des, date) {
     setProject(old => [...old, {title: title, description: des, date: date, id: Math.random()}])
   }
+
   function addTasks (task) {
-    setTasks(old => [...old,{task: task, projectId: selectedView, id: Math.random()}])
+  setTasks(old => [...old,{task: task , projectId: selectedView, id:Math.random() }])
   }
-  
+
   function handleStartAdd () {
   setSelectedView('added')
   }
@@ -39,9 +40,20 @@ export default function App () {
 
   }
 
-  const projectTasks = tasks.filter((task) => task.projectId === selectedView);
+  const projectTasks = tasks.filter(task => task.taskItemID === selectedView)
 
   const selectedProject = projects.find((project) => project.id === selectedView)
+
+
+  let showOnScrean;
+
+if (selectedView === 'added') {
+   showOnScrean = <NewProject saveNewList={saveNewList} closeProjectM = {closeProjectM}  />
+} else if (selectedView === 'none') {
+   showOnScrean = <NoProjectSelected showProjectM= {handleStartAdd}/>
+} else {
+   showOnScrean = <SelectedProject projects = {selectedProject} deleateBtnProject = {deleateBtnProject} projectTasks ={projectTasks} deleateBtnTask={deleateBtnTask} addTasks= {addTasks} />
+}
 
   return (
     <>
@@ -50,10 +62,7 @@ export default function App () {
       </section>
       
       <section id="section1" className="noProjectPlaysment">
-        {selectedView === 'added' ? <NewProject saveNewList={saveNewList} closeProjectM = {closeProjectM}  /> :
-         selectedView === 'none' ? <NoProjectSelected showProjectM= {handleStartAdd}/>:
-          <SelectedProject projects = {selectedProject} deleateBtnProject = {deleateBtnProject} projectTasks ={projectTasks} deleateBtnTask={deleateBtnTask} addTasks= {addTasks} /> }
-        
+        {showOnScrean}
       </section>
 
     </>
